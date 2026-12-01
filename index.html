@@ -573,7 +573,7 @@ function tryPiAuto(){
   st.innerHTML='<p class="notice info">'+esc(t("piChecking"))+'</p>';
   if(typeof Pi==="undefined"){ st.innerHTML='<p class="notice warn">'+esc(t("piNotBrowser"))+'</p>'; return; }
   try{
-    Pi.init({version:"2.0",sandbox:false});
+    Pi.init({version:"2.0",sandbox:true});
     Pi.authenticate(["username","payments"],onIncompletePayment).then(function(auth){
       if(auth&&auth.user&&auth.user.username){
         user={id:"pi_"+auth.user.username,name:auth.user.username,country:"مصر",gov:"",city:"",via:"pi"};
